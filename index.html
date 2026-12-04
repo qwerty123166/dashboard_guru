@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Dashboard Guru - Hasil Karya Siswa</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -21,14 +21,12 @@
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            /* Background dashboardguru.png di folder yang sama */
             background: url('dashboardguru.png') center center / cover no-repeat fixed, #e0f2fe;
             color: var(--text-main);
             min-height: 100vh;
             padding: 2rem 1rem;
         }
 
-        /* Overlay gelap tipis agar tabel tetap terbaca */
         body::before {
             content: "";
             position: fixed;
@@ -45,6 +43,7 @@
             z-index: 1;
         }
 
+        /* ===== HEADER ===== */
         header {
             background: var(--bg-card);
             backdrop-filter: blur(10px);
@@ -103,6 +102,7 @@
         .btn-secondary { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
         .btn-secondary:hover { background: #f0f8ff; transform: translateY(-2px); }
 
+        /* ===== TABLE ===== */
         .table-card {
             background: var(--bg-card);
             backdrop-filter: blur(10px);
@@ -111,9 +111,10 @@
             padding: 1.5rem;
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch; /* Smooth scroll di iOS */
         }
 
-        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; min-width: 800px; /* Memaksa scroll di HP */ }
 
         th {
             background: #f8fafc;
@@ -130,7 +131,6 @@
         td { padding: 1rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-main); }
         tr:hover { background: #f8fafc; }
 
-        /* Badge Pilihan Judul Siswa */
         .badge-title {
             background: #eaf6ff;
             color: #0f5d8f;
@@ -158,10 +158,10 @@
             white-space: nowrap;
         }
 
-        /* Modal Audio Cross-Device */
-        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+        /* ===== MODAL AUDIO ===== */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; padding: 1rem; }
         .modal.show { display: flex; opacity: 1; }
-        .modal-content { background: #fff; padding: 2rem; border-radius: 20px; width: 90%; max-width: 450px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .modal-content { background: #fff; padding: 2rem; border-radius: 20px; width: 100%; max-width: 450px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
         .modal-header h3 { color: var(--primary); font-size: 1.1rem; }
         .close-btn { font-size: 28px; font-weight: bold; cursor: pointer; color: var(--text-muted); line-height: 1; }
@@ -170,11 +170,33 @@
         .alert-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 1rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.85rem; }
         .status { text-align: center; padding: 2rem; color: var(--text-muted); font-weight: 600; }
 
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
+        
+        /* Tablet */
+        @media (max-width: 992px) {
+            body { padding: 1.5rem 0.8rem; }
+            header h1 { font-size: 1.5rem; }
+        }
+
+        /* HP (Mobile) */
         @media (max-width: 768px) {
-            header { flex-direction: column; align-items: flex-start; }
-            .header-actions { width: 100%; flex-direction: column; }
+            header { flex-direction: column; align-items: flex-start; padding: 1.2rem; }
+            .header-actions { width: 100%; flex-direction: column; margin-top: 10px; }
             .search-input { width: 100%; }
             .btn { width: 100%; }
+            
+            .table-card { padding: 1rem; border-radius: 16px; }
+            
+            .modal-content { padding: 1.5rem; border-radius: 16px; }
+            .modal-header h3 { font-size: 1rem; }
+        }
+
+        /* HP Kecil */
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.3rem; }
+            header p { font-size: 0.85rem; }
+            .status { font-size: 0.9rem; padding: 1.5rem; }
+            .modal-content { padding: 1.2rem; }
         }
     </style>
 </head>
@@ -222,16 +244,11 @@
         </div>
         
         <div class="modal-body">
-            <!-- Layer 1: Pemutar Native HTML5 (PC / Android) -->
             <audio id="modalAudioPlayer" controls preload="metadata" style="width: 100%; margin-bottom: 1rem; display: none;"></audio>
-            
-            <!-- Layer 2: Iframe Google Drive (iOS / Safari / HP) -->
             <div id="iframeContainer" style="display: none; margin-bottom: 1rem;"></div>
-
-            <!-- Layer 3: Tombol Fallback (Darurat) -->
             <div id="audioFallback" style="display: none;">
                 <div class="alert-box">
-                    Browser Anda memblokir pemutaran langsung. Silakan klik tombol di bawah ini untuk membuka di Google Drive.
+                    Browser Anda memblokir pemutaran langsung. Silakan klik tombol di bawah ini.
                 </div>
                 <a id="audioDriveLink" href="#" target="_blank" class="btn btn-secondary" style="width: 100%;">📂 Buka di Google Drive</a>
             </div>
@@ -240,15 +257,9 @@
 </div>
 
 <script>
-    // ==========================================
-    // KONFIGURASI
-    // ==========================================
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbwp60rkEUVX94GTizBLXBWS_odCC0YFit3ZXj7x9T16fIzTVJ3iIxNd7e3O3wFgqOQPzg/exec'; 
     const API_KEY = 'unikama2026';
 
-    // ==========================================
-    // AMBIL DATA (READ)
-    // ==========================================
     async function ambilData() {
         const statusMsg = document.getElementById('statusMessage');
         const tabel = document.getElementById('tabelGuru');
@@ -266,7 +277,7 @@
             
             if (!result.success) throw new Error(result.message);
 
-            const data = result.data.reverse(); // Terbaru di atas
+            const data = result.data.reverse();
             const tbody = document.getElementById('tabelBody');
             tbody.innerHTML = '';
 
@@ -279,11 +290,9 @@
                 const tr = document.createElement('tr');
                 const dateStr = new Date(row.Timestamp).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
                 
-                // 1. Ambil Jawaban Siswa dari Halaman 7 (Refleksi Judul)
                 let jawabanJudul = row['Refleksi Judul'] || '-';
                 if (jawabanJudul === '-') jawabanJudul = 'Belum diisi';
                 
-                // 2. Ambil Refleksi Emoji dari Halaman 8
                 let emojiValue = row['Refleksi'] || '-';
                 let emojiIcon = '❓';
                 if (emojiValue === 'Sangat Suka') emojiIcon = '😄';
@@ -296,10 +305,10 @@
                     <td style="white-space: nowrap; font-size: 0.8rem; color: var(--text-muted);">${dateStr}</td>
                     <td><strong style="color: var(--primary); font-size: 1rem;">${row.Nama}</strong></td>
                     <td><span class="badge-title">${jawabanJudul}</span></td>
-                    <td><div style="max-width: 250px; white-space: normal; line-height: 1.5; color: #555;">${row['Teks Cerita']}</div></td>
+                    <td><div style="min-width: 200px; max-width: 250px; white-space: normal; line-height: 1.5; color: #555;">${row['Teks Cerita']}</div></td>
                     <td>
-                        <button class="btn btn-primary" onclick="playAudio('${row['File ID']}', '${row.Nama}')" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
-                            ▶️ Putar Audio
+                        <button class="btn btn-primary" onclick="playAudio('${row['File ID']}', '${row.Nama}')" style="padding: 0.5rem 1rem; font-size: 0.8rem; white-space: nowrap;">
+                            ▶️ Putar
                         </button>
                     </td>
                     <td><span class="badge-emoji"><span style="font-size: 1.2rem;">${emojiIcon}</span> ${emojiValue}</span></td>
@@ -319,9 +328,6 @@
         }
     }
 
-    // ==========================================
-    // FITUR PENCARIAN
-    // ==========================================
     function filterTabel() {
         const input = document.getElementById('searchInput');
         const filter = input.value.toLowerCase();
@@ -329,7 +335,7 @@
         const tr = table.getElementsByTagName('tr');
 
         for (let i = 1; i < tr.length; i++) {
-            const tdNama = tr[i].getElementsByTagName('td')[1]; // Kolom Nama (indeks 1)
+            const tdNama = tr[i].getElementsByTagName('td')[1];
             if (tdNama) {
                 const txtValue = tdNama.textContent || tdNama.innerText;
                 if (txtValue.toLowerCase().indexOf(filter) > -1) {
@@ -341,9 +347,6 @@
         }
     }
 
-    // ==========================================
-    // CROSS-DEVICE AUDIO PLAYER
-    // ==========================================
     function playAudio(fileId, namaSiswa) {
         const modal = document.getElementById('audioModal');
         const player = document.getElementById('modalAudioPlayer');
@@ -353,7 +356,6 @@
         
         document.getElementById('modalTitle').innerText = `🎙️ Audio: ${namaSiswa}`;
         
-        // Reset Tampilan
         player.style.display = 'block';
         iframeContainer.style.display = 'none';
         iframeContainer.innerHTML = '';
@@ -365,31 +367,22 @@
         driveLink.href = webViewUrl;
         player.src = directUrl;
 
-        // JIKA NATIVE AUDIO GAGAL (Khas iOS/Safari)
         player.onerror = function() {
             player.style.display = 'none'; 
             iframeContainer.style.display = 'block'; 
-            
-            // Iframe Google Drive Preview (Solusi iOS/Android)
             iframeContainer.innerHTML = `
                 <iframe src="https://drive.google.com/file/d/${fileId}/preview" 
                         width="100%" height="120" allow="autoplay" 
                         style="border:none; border-radius: 12px; background: #f0f0f0;">
                 </iframe>`;
-            
             setTimeout(() => { fallback.style.display = 'block'; }, 2000);
         };
 
-        // JIKA DIRECT LINK TIDAK MERESPON DALAM 3 DETIK
         let loadTimeout = setTimeout(() => {
-            if (player.readyState === 0) {
-                player.onerror(); // Paksa pindah ke iframe
-            }
+            if (player.readyState === 0) player.onerror();
         }, 3000);
         
-        player.onloadedmetadata = function() {
-            clearTimeout(loadTimeout); 
-        };
+        player.onloadedmetadata = function() { clearTimeout(loadTimeout); };
 
         modal.classList.add('show');
     }
@@ -414,7 +407,6 @@
         if (event.target === modal) { closeModal(); }
     }
 
-    // Load data saat dibuka
     window.onload = () => { ambilData(); };
 </script>
 
