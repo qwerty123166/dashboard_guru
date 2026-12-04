@@ -11,7 +11,7 @@
             --primary-hover: #0f5d8f;
             --accent: #ffbf33;
             --danger: #ef4444;
-            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-card: rgba(255, 255, 255, 0.92);
             --text-main: #333333;
             --text-muted: #666666;
             --border: #e2e8f0;
@@ -21,19 +21,19 @@
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            /* Menggunakan gambar dashboardguru.png dari folder yang sama */
+            /* Background dashboardguru.png di folder yang sama */
             background: url('dashboardguru.png') center center / cover no-repeat fixed, #e0f2fe;
             color: var(--text-main);
             min-height: 100vh;
             padding: 2rem 1rem;
         }
 
-        /* Lapisan gelap transparan agar teks tetap terbaca di atas gambar */
+        /* Overlay gelap tipis agar tabel tetap terbaca */
         body::before {
             content: "";
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.2); /* Efek gelap tipis */
+            background: rgba(0, 0, 0, 0.2);
             pointer-events: none;
             z-index: 0;
         }
@@ -45,7 +45,6 @@
             z-index: 1;
         }
 
-        /* Header Card */
         header {
             background: var(--bg-card);
             backdrop-filter: blur(10px);
@@ -69,18 +68,10 @@
             gap: 10px;
         }
 
-        header p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-top: 5px;
-        }
+        header p { color: var(--text-muted); font-size: 0.95rem; margin-top: 5px; }
 
-        .header-actions {
-            display: flex;
-            gap: 10px;
-        }
+        .header-actions { display: flex; gap: 10px; }
 
-        /* Search & Button */
         .search-input {
             padding: 0.8rem 1rem;
             border: 2px solid var(--border);
@@ -112,7 +103,6 @@
         .btn-secondary { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
         .btn-secondary:hover { background: #f0f8ff; transform: translateY(-2px); }
 
-        /* Table Card */
         .table-card {
             background: var(--bg-card);
             backdrop-filter: blur(10px);
@@ -123,12 +113,7 @@
             overflow-x: auto;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.9rem;
-        }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
 
         th {
             background: #f8fafc;
@@ -142,25 +127,21 @@
             white-space: nowrap;
         }
 
-        td {
-            padding: 1rem;
-            border-bottom: 1px solid var(--border);
-            vertical-align: top;
-            color: var(--text-main);
-        }
-
+        td { padding: 1rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-main); }
         tr:hover { background: #f8fafc; }
 
-        /* Badges */
+        /* Badge Pilihan Judul Siswa */
         .badge-title {
             background: #eaf6ff;
             color: #0f5d8f;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            border: 1px solid #7cc8f5;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            border: 2px solid #7cc8f5;
             display: inline-block;
+            text-align: center;
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.05);
         }
 
         .badge-emoji {
@@ -177,25 +158,16 @@
             white-space: nowrap;
         }
 
-        /* Audio Player Native */
-        .audio-player-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        audio { height: 35px; width: 180px; border-radius: 8px; }
-
-        /* Modal Audio Fallback */
+        /* Modal Audio Cross-Device */
         .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
         .modal.show { display: flex; opacity: 1; }
-        .modal-content { background: #fff; padding: 2rem; border-radius: 20px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .modal-content { background: #fff; padding: 2rem; border-radius: 20px; width: 90%; max-width: 450px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
         .modal-header h3 { color: var(--primary); font-size: 1.1rem; }
         .close-btn { font-size: 28px; font-weight: bold; cursor: pointer; color: var(--text-muted); line-height: 1; }
         .close-btn:hover { color: var(--danger); }
+        
         .alert-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 1rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.85rem; }
-
-        /* Loading & Empty State */
         .status { text-align: center; padding: 2rem; color: var(--text-muted); font-weight: 600; }
 
         @media (max-width: 768px) {
@@ -212,7 +184,7 @@
     <header>
         <div>
             <h1>👩‍🏫 Dashboard Guru</h1>
-            <p>Pantau hasil cerita, refleksi judul, dan rekaman suara siswa.</p>
+            <p>Pantau hasil cerita, pilihan judul, dan rekaman suara siswa.</p>
         </div>
         <div class="header-actions">
             <input type="text" id="searchInput" class="search-input" placeholder="🔍 Cari nama siswa..." onkeyup="filterTabel()">
@@ -228,31 +200,38 @@
                 <tr>
                     <th>Waktu</th>
                     <th>Nama Siswa</th>
-                    <th>Pilihan Judul (Hlm 7)</th>
+                    <th>Jawaban Refleksi Judul (Hlm 7)</th>
                     <th>Teks Cerita (Hlm 6)</th>
                     <th>Rekaman Audio</th>
                     <th>Emoji Refleksi (Hlm 8)</th>
                 </tr>
             </thead>
             <tbody id="tabelBody">
-                <!-- Data akan dimasukkan lewat JS -->
+                <!-- Data dimasukkan lewat JS -->
             </tbody>
         </table>
     </div>
 </div>
 
-<!-- MODAL AUDIO FALLBACK -->
+<!-- MODAL AUDIO CROSS-DEVICE -->
 <div id="audioModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
             <h3 id="modalTitle">Audio Siswa</h3>
             <span class="close-btn" onclick="closeModal()">&times;</span>
         </div>
+        
         <div class="modal-body">
-            <audio id="modalAudioPlayer" controls style="width: 100%; margin-bottom: 1rem;"></audio>
+            <!-- Layer 1: Pemutar Native HTML5 (PC / Android) -->
+            <audio id="modalAudioPlayer" controls preload="metadata" style="width: 100%; margin-bottom: 1rem; display: none;"></audio>
+            
+            <!-- Layer 2: Iframe Google Drive (iOS / Safari / HP) -->
+            <div id="iframeContainer" style="display: none; margin-bottom: 1rem;"></div>
+
+            <!-- Layer 3: Tombol Fallback (Darurat) -->
             <div id="audioFallback" style="display: none;">
                 <div class="alert-box">
-                    Browser Anda memblokir pemutaran langsung. Silakan buka melalui Google Drive.
+                    Browser Anda memblokir pemutaran langsung. Silakan klik tombol di bawah ini untuk membuka di Google Drive.
                 </div>
                 <a id="audioDriveLink" href="#" target="_blank" class="btn btn-secondary" style="width: 100%;">📂 Buka di Google Drive</a>
             </div>
@@ -268,7 +247,7 @@
     const API_KEY = 'unikama2026';
 
     // ==========================================
-    // LOGIKA AMBIL DATA (READ)
+    // AMBIL DATA (READ)
     // ==========================================
     async function ambilData() {
         const statusMsg = document.getElementById('statusMessage');
@@ -287,7 +266,7 @@
             
             if (!result.success) throw new Error(result.message);
 
-            const data = result.data.reverse(); // Urutkan dari yang terbaru
+            const data = result.data.reverse(); // Terbaru di atas
             const tbody = document.getElementById('tabelBody');
             tbody.innerHTML = '';
 
@@ -300,11 +279,11 @@
                 const tr = document.createElement('tr');
                 const dateStr = new Date(row.Timestamp).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
                 
-                // Data Refleksi Judul (Halaman 7)
-                let judulValue = row['Refleksi Judul'] || '-';
-                if (judulValue === '-') judulValue = 'Belum diisi';
+                // 1. Ambil Jawaban Siswa dari Halaman 7 (Refleksi Judul)
+                let jawabanJudul = row['Refleksi Judul'] || '-';
+                if (jawabanJudul === '-') jawabanJudul = 'Belum diisi';
                 
-                // Data Refleksi Emoji (Halaman 8)
+                // 2. Ambil Refleksi Emoji dari Halaman 8
                 let emojiValue = row['Refleksi'] || '-';
                 let emojiIcon = '❓';
                 if (emojiValue === 'Sangat Suka') emojiIcon = '😄';
@@ -312,17 +291,14 @@
                 else if (emojiValue === 'Cukup Suka') emojiIcon = '😐';
                 else if (emojiValue === 'Belum Suka') emojiIcon = '🙁';
                 else emojiValue = 'Belum diisi';
-
-                // Elemen Audio (Direct Link dengan Fallback)
-                const audioUrl = `https://drive.google.com/uc?export=download&id=${row['File ID']}&confirm=t`;
                 
                 tr.innerHTML = `
                     <td style="white-space: nowrap; font-size: 0.8rem; color: var(--text-muted);">${dateStr}</td>
                     <td><strong style="color: var(--primary); font-size: 1rem;">${row.Nama}</strong></td>
-                    <td><span class="badge-title">${judulValue}</span></td>
-                    <td><div style="max-width: 200px; white-space: normal; line-height: 1.4;">${row['Teks Cerita']}</div></td>
+                    <td><span class="badge-title">${jawabanJudul}</span></td>
+                    <td><div style="max-width: 250px; white-space: normal; line-height: 1.5; color: #555;">${row['Teks Cerita']}</div></td>
                     <td>
-                        <button class="btn btn-secondary" onclick="playAudio('${row['File ID']}', '${row.Nama}', '${audioUrl}')" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
+                        <button class="btn btn-primary" onclick="playAudio('${row['File ID']}', '${row.Nama}')" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
                             ▶️ Putar Audio
                         </button>
                     </td>
@@ -344,7 +320,7 @@
     }
 
     // ==========================================
-    // FITUR PENCARIAN (SEARCH)
+    // FITUR PENCARIAN
     // ==========================================
     function filterTabel() {
         const input = document.getElementById('searchInput');
@@ -352,8 +328,8 @@
         const table = document.getElementById('tabelGuru');
         const tr = table.getElementsByTagName('tr');
 
-        for (let i = 1; i < tr.length; i++) { // Mulai dari 1 karena baris 0 adalah header
-            const tdNama = tr[i].getElementsByTagName('td')[1]; // Kolom ke-2 adalah Nama
+        for (let i = 1; i < tr.length; i++) {
+            const tdNama = tr[i].getElementsByTagName('td')[1]; // Kolom Nama (indeks 1)
             if (tdNama) {
                 const txtValue = tdNama.textContent || tdNama.innerText;
                 if (txtValue.toLowerCase().indexOf(filter) > -1) {
@@ -366,29 +342,53 @@
     }
 
     // ==========================================
-    // POPUP AUDIO (CROSS-DEVICE)
+    // CROSS-DEVICE AUDIO PLAYER
     // ==========================================
-    function playAudio(fileId, namaSiswa, directUrl) {
+    function playAudio(fileId, namaSiswa) {
         const modal = document.getElementById('audioModal');
         const player = document.getElementById('modalAudioPlayer');
-        const title = document.getElementById('modalTitle');
+        const iframeContainer = document.getElementById('iframeContainer');
         const fallback = document.getElementById('audioFallback');
         const driveLink = document.getElementById('audioDriveLink');
         
-        title.innerText = `🎙️ Audio: ${namaSiswa}`;
+        document.getElementById('modalTitle').innerText = `🎙️ Audio: ${namaSiswa}`;
         
-        const webViewUrl = `https://drive.google.com/file/d/${fileId}/view?usp=sharing`;
-
-        player.src = directUrl;
-        driveLink.href = webViewUrl;
-        
+        // Reset Tampilan
         player.style.display = 'block';
+        iframeContainer.style.display = 'none';
+        iframeContainer.innerHTML = '';
         fallback.style.display = 'none';
 
-        // Jika browser HP memblokir, tampilkan tombol Drive
+        const directUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+        const webViewUrl = `https://drive.google.com/file/d/${fileId}/view?usp=sharing`;
+        
+        driveLink.href = webViewUrl;
+        player.src = directUrl;
+
+        // JIKA NATIVE AUDIO GAGAL (Khas iOS/Safari)
         player.onerror = function() {
-            player.style.display = 'none';
-            fallback.style.display = 'block';
+            player.style.display = 'none'; 
+            iframeContainer.style.display = 'block'; 
+            
+            // Iframe Google Drive Preview (Solusi iOS/Android)
+            iframeContainer.innerHTML = `
+                <iframe src="https://drive.google.com/file/d/${fileId}/preview" 
+                        width="100%" height="120" allow="autoplay" 
+                        style="border:none; border-radius: 12px; background: #f0f0f0;">
+                </iframe>`;
+            
+            setTimeout(() => { fallback.style.display = 'block'; }, 2000);
+        };
+
+        // JIKA DIRECT LINK TIDAK MERESPON DALAM 3 DETIK
+        let loadTimeout = setTimeout(() => {
+            if (player.readyState === 0) {
+                player.onerror(); // Paksa pindah ke iframe
+            }
+        }, 3000);
+        
+        player.onloadedmetadata = function() {
+            clearTimeout(loadTimeout); 
         };
 
         modal.classList.add('show');
@@ -397,11 +397,15 @@
     function closeModal() {
         const modal = document.getElementById('audioModal');
         const player = document.getElementById('modalAudioPlayer');
+        const iframeContainer = document.getElementById('iframeContainer');
+        
         modal.classList.remove('show');
+        
         setTimeout(() => { 
             player.pause();
             player.removeAttribute('src');
             player.load();
+            iframeContainer.innerHTML = ''; 
         }, 300); 
     }
 
@@ -410,7 +414,7 @@
         if (event.target === modal) { closeModal(); }
     }
 
-    // Load data saat halaman pertama kali dibuka
+    // Load data saat dibuka
     window.onload = () => { ambilData(); };
 </script>
 
